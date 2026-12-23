@@ -5,31 +5,18 @@ VMware vSphere/NSX-T with a Python orchestration engine and REST API layer.
 
 ## Architecture
 
-```
-                    +------------------+
-                    |   REST API       |
-                    |   (FastAPI)      |
-                    +--------+---------+
-                             |
-                    +--------v---------+
-                    | Orchestration    |
-                    | Engine (Python)  |
-                    +--------+---------+
-                             |
-              +--------------+--------------+
-              |              |              |
-     +--------v---+  +------v------+  +----v--------+
-     | Terraform  |  |   Ansible   |  |  ITSM       |
-     | (vSphere/  |  | (Config     |  | Integration |
-     |  NSX-T)    |  |  Mgmt)      |  | (ServiceNow)|
-     +--------+---+  +------+------+  +----+--------+
-              |              |              |
-              +--------------+--------------+
-                             |
-                    +--------v---------+
-                    | VMware vSphere   |
-                    | + NSX-T          |
-                    +------------------+
+```mermaid
+flowchart TD
+    api["REST API<br/>(FastAPI)"]
+    api --> orch["Orchestration Engine<br/>(Python)"]
+
+    orch --> tf["Terraform<br/>(vSphere / NSX-T)"]
+    orch --> ans["Ansible<br/>(Config Mgmt)"]
+    orch --> itsm["ITSM Integration<br/>(ServiceNow)"]
+
+    tf --> vm["VMware vSphere + NSX-T"]
+    ans --> vm
+    itsm --> vm
 ```
 
 ## Key Features
