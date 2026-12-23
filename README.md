@@ -7,13 +7,16 @@ VMware vSphere/NSX-T with a Python orchestration engine and REST API layer.
 
 ```mermaid
 flowchart TD
-    API[REST API<br/>FastAPI] --> ORCH[Orchestration Engine<br/>Python]
-    ORCH --> TF[Terraform<br/>vSphere / NSX-T]
-    ORCH --> ANS[Ansible<br/>Config Mgmt]
-    ORCH --> ITSM[ITSM Integration<br/>ServiceNow]
-    TF --> VS[VMware vSphere + NSX-T]
-    ANS --> VS
-    ITSM --> VS
+    api["REST API<br/>(FastAPI)"]
+    api --> orch["Orchestration Engine<br/>(Python)"]
+
+    orch --> tf["Terraform<br/>(vSphere / NSX-T)"]
+    orch --> ans["Ansible<br/>(Config Mgmt)"]
+    orch --> itsm["ITSM Integration<br/>(ServiceNow)"]
+
+    tf --> vm["VMware vSphere + NSX-T"]
+    ans --> vm
+    itsm --> vm
 ```
 
 ## Key Features
